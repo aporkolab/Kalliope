@@ -26,6 +26,13 @@ jobs:
       # A verify fázisba a Spotless és a JaCoCo lefedettségi küszöb is beköt —
       # a CI-nek nem kell tudnia a kapunk listáját, egy parancs az egész.
       - run: ./mvnw -B -ntp verify
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "26"
+      - name: Motor fordítása JavaScriptre
+        run: ./mvnw -B -ntp -Pjs -pl kalliope-js -am package
+      - name: Összevetés a JVM-motorral
+        run: node kalliope-js/tools/js-diff.mjs
 
   web:
     name: Angular
